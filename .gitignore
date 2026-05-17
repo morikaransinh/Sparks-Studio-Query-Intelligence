@@ -1,0 +1,9 @@
+cat <<EOT >> .gitignore
+venv/
+venv_streamlit/
+__pycache__/
+*.pyc
+.env
+*.db
+.DS_Store
+EOT
