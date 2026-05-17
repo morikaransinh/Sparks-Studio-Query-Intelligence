@@ -398,6 +398,7 @@ Replace keyword-only retrieval with **embedding-powered semantic intelligence**,
 
 <div align="center">
 
-# Built by Karansinh
+### Built by Karansinh
+### Created as part of the Spark Studios Internship Assignment.
 
 </div>
