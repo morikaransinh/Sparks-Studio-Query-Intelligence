@@ -1,207 +1,403 @@
-# Query Intelligence Endpoint
+# The Challenge
 
-**Extract structured insights from natural language queries using Claude AI.**
+## Take-Home Assessment: Query Intelligence Endpoint
 
-A complete full-stack project showing backend API design, LLM integration, database work, and frontend UI—all in clean, simple code.
+### Required:
+
+Build:
+
+### `POST /queries`
+
+* Accept user natural language query
+* Use LLM for structured extraction
+* Persist query + extracted data
+* Return useful response
+
+### `GET /queries/{id}`
+
+* Retrieve stored query + intelligence
 
 ---
 
-## Why I Built This
+# My Execution Strategy
 
-This was an assessment task: *"Build a backend that extracts structured data from natural language queries."* I could've stopped there, but I wanted to build something complete: backend + frontend + bonus features. It challenged me to think full-stack, debug real problems, and ship something actually usable instead of a code snippet.
+## Instead of stopping at the minimum spec...
+
+### I expanded it into a mini production-grade intelligence platform.
 
 ---
 
-## What It Does
+# What I Built Beyond the Task
 
+## 🔧 Backend Intelligence Layer
+
+### Core Endpoints:
+
+```txt
+POST   /queries
+GET    /queries/{id}}
 ```
-User Query → Claude AI extracts structure → Stored in Database → 
-Retrieved/Searched → Optional Web Search → Display Results
-```
+GET    /queries
+GET    /queries/search/{keyword}
+GET    /queries/{id}/web-search
+DELETE /queries/{id
 
-Users submit questions like *"Find battery startups in Southeast Asia"* and get back structured data: industry, location, keywords, query type. Can search web for results, browse history, and filter stored queries.
+---
+## Frontend Dashboard
+
+### Built with Streamlit:
+
+* Submit Query
+* View Results + Web Search
+* Query Explorer + History
 
 ---
 
-## Features
+# Architecture Flow
 
-- **Submit Queries** - Natural language input → Claude extracts structure → Instant results
-- **Store & Retrieve** - All queries saved with extracted data, searchable by ID
-- **Search Queries** - Filter history by keywords across stored data
-- **Web Search** - SERP API integration to find real web results for any query
-- **Clean UI** - Streamlit frontend with 3 tabs (Submit, View Results, Query History)
-- **Full API** - 5 endpoints for all operations
-
----
-
-## Tech Stack
-
-| Layer | Technology | Why |
-|-------|-----------|-----|
-| Backend | FastAPI | Simple, fast, automatic API docs |
-| LLM | Claude AI (Sonnet 4.6) | Accurate text extraction |
-| Database | SQLite + SQLAlchemy | No setup, clean ORM |
-| Web Search | SERP API | Real search results |
-| Frontend | Streamlit | Python-based, quick UI |
-
----
-
-## Quick Start
-
-```bash
-# 1. Setup environment
-cp .env.example .env
-# Edit .env - add your ANTHROPIC_API_KEY and SERP_API_KEY
-
-# 2. Backend (Terminal 1)
-cd backend
-pip install -r requirements.txt
-python main.py
-
-# 3. Frontend (Terminal 2 - separate venv to avoid conflicts)
-cd frontend
-python -m venv ../venv_streamlit
-../venv_streamlit\Scripts\activate  # On Windows
-# source ../venv_streamlit/bin/activate  # On Mac/Linux
-pip install streamlit requests
-streamlit run streamlit_app.py
-```
-
-**Then:**
-- Backend API: `http://localhost:8000` (docs at `/docs`)
-- Frontend UI: `http://localhost:8501`
-
----
-
-## Example
-
-**Submit query:**
-```bash
-curl -X POST http://localhost:8000/queries \
-  -H "Content-Type: application/json" \
-  -d '{"query_text": "Find AI startups in India"}'
+```mermaid
+graph LR
+    A[Natural Query] --> B[FastAPI Ingress<br/>Pydantic Validation]
+    B --> C[Claude AI Engine<br/>Intent & Entity Parse]
+    C --> D[SQLite Database<br/>SQLAlchemy Persistence]
+    D --> E[SERP Lookup<br/>Live Web Enrichment]
+    E --> F[Streamlit Dash<br/>Multi-Tab Analytics]
+    
+    style A fill:#E8F4F8,stroke:#2C3E50,stroke-width:2px,color:#000
+    style B fill:#D5E8D4,stroke:#2C3E50,stroke-width:2px,color:#000
+    style C fill:#FFF2CC,stroke:#2C3E50,stroke-width:2px,color:#000
+    style D fill:#F8CECC,stroke:#2C3E50,stroke-width:2px,color:#000
+    style E fill:#E1D5E7,stroke:#2C3E50,stroke-width:2px,color:#000
+    style F fill:#E6F0FA,stroke:#2C3E50,stroke-width:3px,color:#000
 ```
 
-**Get back:**
+# Example Query Intelligence
+
+## User Input:
+
+```txt
+Find AI/ML startups in Ahmedabad
+```
+
+## Structured Output:
+
 ```json
 {
   "id": 1,
-  "query_text": "Find AI startups in India",
+  "query_text": "find ai/ml startups in ahemdabad",
   "extracted_data": {
-    "industry": "Artificial Intelligence",
-    "keywords": ["AI", "startups", "India"],
-    "location": "India",
+    "industry": "Artificial Intelligence / Machine Learning",
+    "keywords": [
+      "AI",
+      "ML",
+      "startups",
+      "artificial intelligence",
+      "machine learning"
+    ],
+    "location": "Ahmedabad, India",
     "query_type": "search",
-    "summary": "Looking for AI startups operating in India"
-  }
+    "summary": "User is looking for AI/ML-focused startup companies located in Ahmedabad, India."
+  },
+  "created_at": "2026-05-16T13:32:38.140043"
 }
 ```
 
 ---
 
-## Screenshots
+# Core Features
 
-*[Add screenshots of Streamlit UI here - Submit tab, Results tab, History tab]*
+# AI Intelligence Extraction
 
----
+* Industry classification
+* Keyword extraction
+* Geographic intelligence
+* Query type analysis
+* AI summarization
 
-## What I Actually Built
+# Data Infrastructure
 
-**Backend (main.py):**
-- 5 API endpoints: create, retrieve, list, search-web, delete
-- Claude integration for intelligent extraction
-- Clean request/response validation with Pydantic
-- Error handling for all edge cases
+* Persistent SQLite storage
+* Searchable query history
+* JSON retrieval
+* Delete support
+* Query filtering
 
-**Frontend (streamlit_app.py):**
-- Tab 1: Submit queries, see extracted data instantly
-- Tab 2: Search web for any stored query
-- Tab 3: Browse history, search, delete old queries
+# Research Expansion
 
-**Database:**
-- Single clean schema (Query table)
-- SQLAlchemy ORM for type safety
-- SQLite for zero-setup persistence
+* Live SERP web search
+* Real-world company discovery
+* Search result previews
 
-**Utils:**
-- Claude API integration (extract_query_structure)
-- SERP API integration (search_web)
-- JSON parsing with fallback handling
+# UX Layer
 
-**Total:** ~500 lines of code, intentionally simple and readable.
-
----
-
-## Challenges I Overcame
-
-| Problem | Solution | Learned |
-|---------|----------|---------|
-| Claude model deprecated | Tested all available models, found working version | Always test dependencies early |
-| Starlette version conflict | Separate venv for Streamlit | Dependency management matters |
-| SERP API 401 error | Got real API key from serpapi.com | Config/auth debugging |
-| Reading .env file | Used python-dotenv package | Environment variable handling |
+* Enterprise-style dashboard
+* Multi-tab navigation
+* JSON inspector
+* Recent query snapshots
 
 ---
 
-## Key Takeaways
+# Product Showcase
 
-1. **Full-stack thinking** - Built complete project (backend → database → frontend), not isolated pieces
-2. **Problem-solving** - Faced real issues (deprecated models, dependency conflicts) and debugged them
-3. **Code simplicity** - Chose 1 table, 5 endpoints, no caching/microservices—focused on what matters
-4. **Independent learning** - Used Claude to build but debugged my own issues, read error messages carefully
+# 1. Submit Query Dashboard
+
+### Purpose:
+Convert raw natural language into structured enterprise intelligence instantly.
+
+### Highlights:
+- Clean enterprise interface  
+- Metadata cards  
+- Extracted JSON  
+- Query snapshots  
+
+### 📷 Screenshot:
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/0fd858d4-9136-4624-90c1-ed3d43f07301" alt="Submit Query Dashboard" width="850">
+</p>
 
 ---
 
-## Project Structure
+# 2. Query Explorer
 
-```
+### Purpose:
+Browse, inspect, filter, and manage historical intelligence queries.
+
+### Highlights:
+- Query history  
+- Keyword filtering  
+- Structured breakdown  
+- Raw JSON inspector  
+
+### Screenshot:
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/57a90b77-0829-4bfb-bacf-838cf379cb6f" alt="Query Explorer" width="850">
+</p>
+
+---
+
+# 3. Live Web Search Intelligence
+
+### Purpose:
+Use stored intelligence queries to trigger external search and discover real companies.
+
+### Highlights:
+- Search by query ID  
+- Live web insights  
+- Research extension  
+- AI + Web synergy  
+
+### Screenshot:
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/16927d3a-50bf-4ef3-b85c-a8e91a634325" alt="Live Web Search Intelligence" width="850">
+</p>
+
+---
+
+# Tech Stack
+
+[![Streamlit](https://img.shields.io/badge/Frontend_Framework-Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](https://streamlit.io/) — Build stateful interface modules, clean dashboard summary blocks, and reactive JSON tables.
+
+[![FastAPI](https://img.shields.io/badge/API_Ingress_Routing-FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/) — Asynchronous-ready server routing featuring built-in Swagger documentation generation.
+
+[![Pydantic](https://img.shields.io/badge/Data_Validation_Scaffolding-Pydantic-E11D48?style=flat-square&logo=pydantic&logoColor=white)](https://docs.pydantic.dev/) — Strict runtime parsing engine mapping raw data streams to rigid system models.
+
+[![Anthropic Claude](https://img.shields.io/badge/Foundation_Reasoning_Models-Anthropic_Claude_API-D97706?style=flat-square&logo=anthropic&logoColor=white)](https://www.anthropic.com/)— Parses core intent text, abstracts summaries, and structures chaotic syntax into reliable keys.
+
+[![SERP API](https://img.shields.io/badge/Search_Augmentation_Engine-SERP_API-2563EB?style=flat-square)](https://serpapi.com/) — External metadata fetcher for injecting real-time market signals into historical items.
+
+---
+
+# Project Structure
+
+```txt
 claude/
+│
 ├── backend/
-│   ├── main.py              # FastAPI server (5 endpoints)
-│   ├── models.py            # SQLAlchemy Query model  
-│   ├── schemas.py           # Pydantic validation
-│   ├── database.py          # SQLite connection
-│   ├── utils.py             # Claude + SERP integration
-│   ├── test.py              # Model availability testing
-│   └── requirements.txt     # Backend dependencies
+│   ├── main.py
+│   ├── models.py
+│   ├── schemas.py
+│   ├── database.py
+│   ├── utils.py
+│   ├── test.py
+│   └── requirements.txt
+│
 ├── frontend/
-│   └── streamlit_app.py     # Frontend UI (3 tabs)
-├── venv_streamlit/          # Isolated virtual environment
-├── .env                     # API keys (not committed)
-├── queries.db               # SQLite database (auto-created)
-└── README.md                # This file
+│   └── streamlit_app.py
+│
+├── .env
+├── queries.db
+└── README.md
 ```
 
 ---
 
-## What's Next (If I Had More Time)
+# Quick Start
 
-- Add semantic search using embeddings (find similar queries faster)
-- User authentication (each user has private query history)
-- Response caching (save API calls on repeated queries)
-- Result ranking (score web results by relevance)
-- Export data (CSV/JSON download for analysis)
+# 1️ Setup
 
----
+```bash
+git clone <your-repo>
+cd claude
+cp .env.example .env
+```
 
-## Why This Approach?
+## Add Keys:
 
-**Simple doesn't mean incomplete:**
-- ✅ Fully functional end-to-end
-- ✅ All core features working
-- ✅ Handles errors gracefully
-- ✅ Clean, readable code
-
-**What I avoided (intentionally):**
-- ❌ Microservices (overkill for this)
-- ❌ Redis caching (SQLite good enough)
-- ❌ Complex patterns (KISS principle)
-- ❌ Over-documentation (let code speak)
-
-Philosophy: Build what's actually needed, not what looks impressive on paper.
+```env
+ANTHROPIC_API_KEY=your_key
+SERP_API_KEY=your_key
+```
 
 ---
 
-**Ready to run?** Follow Quick Start. Questions? Check the error messages—they're helpful! 
+# 2️ Run Backend
 
-Built by a 3rd year student | May 2026 | ~5 hours with AI assist
+```bash
+cd backend
+pip install -r requirements.txt
+python main.py
+```
+
+### Backend:
+
+```txt
+http://localhost:8000
+```
+
+### Swagger Docs:
+
+```txt
+http://localhost:8000/docs
+```
+
+---
+
+# 3️ Run Frontend
+
+```bash
+cd frontend
+python -m venv ../venv_streamlit
+../venv_streamlit/Scripts/activate
+pip install streamlit requests
+streamlit run streamlit_app.py
+```
+
+### Frontend:
+
+```txt
+http://localhost:8501
+```
+
+---
+
+# API Example
+
+```bash
+curl -X POST http://localhost:8000/queries \
+-H "Content-Type: application/json" \
+-d '{"query_text":"Find battery technology startups in Southeast Asia"}'
+```
+
+---
+
+# Challenges & Problem Solving
+
+| Challenge                | Solution                | Lesson                               |
+| ------------------------ | ----------------------- | ------------------------------------ |
+| Claude model deprecation | Tested available models | Validate APIs early                  |
+| Dependency conflicts     | Separate Streamlit venv | Isolation matters                    |
+| SERP API auth errors     | Proper provisioning     | External integrations need debugging |
+| Config issues            | dotenv                  | Environment discipline               |
+
+---
+
+# What This Demonstrates
+
+## Technical Depth:
+
+* REST API Design
+* LLM Orchestration
+* Data Modeling
+* Search Systems
+* Frontend Integration
+* Product Thinking
+
+## Professional Strength:
+
+* Spec expansion
+* Ownership mindset
+* Real debugging
+* Shipping under time constraints
+
+---
+
+# Future Upgrades
+
+* Semantic vector search
+* Embedding similarity
+* User authentication
+* Export system
+* Analytics dashboard
+* Async pipelines
+
+---
+
+# One Major Improvement
+
+## Next version:
+
+Replace keyword-only retrieval with **embedding-powered semantic intelligence**, enabling conceptual query matching beyond exact terms.
+
+---
+
+# Engineering Philosophy
+
+## Built intentionally simple. Built completely.
+
+### Included:
+
+* Functional architecture
+* Real AI
+* Full-stack workflow
+* Search + persistence
+* Usable interface
+
+### Avoided:
+
+* Overengineering
+* Microservices
+* Redis
+* Kubernetes
+* Premature complexity
+
+---
+
+# Final Reflection
+
+## This began as:
+
+### “Build 2 endpoints.”
+
+## It became:
+
+### “Design a usable AI-powered research intelligence product.”
+
+---
+
+# Build Mindset
+
+### Understand the spec.
+
+### Deliver the requirement.
+
+### Expand intelligently.
+
+### Ship cleanly.
+
+---
+
+<div align="center">
+
+# Built by Karansinh
+
+</div>
