@@ -135,6 +135,12 @@ Find AI/ML startups in Ahmedabad
 * JSON inspector
 * Recent query snapshots
 
+# Quality Assurance
+
+* Automated pytest suite covering every endpoint
+* Isolated test database (no impact on production data)
+* Mocked LLM and SERP calls (fast, free, deterministic runs)
+
 ---
 
 # Product Showcase
@@ -205,6 +211,8 @@ Use stored intelligence queries to trigger external search and discover real com
 
 [![SERP API](https://img.shields.io/badge/Search_Augmentation_Engine-SERP_API-2563EB?style=flat-square)](https://serpapi.com/) — External metadata fetcher for injecting real-time market signals into historical items.
 
+[![Pytest](https://img.shields.io/badge/Automated_Testing-Pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white)](https://docs.pytest.org/) — Isolated, mocked test suite validating every endpoint's contract and error handling.
+
 ---
 
 # Project Structure
@@ -219,6 +227,8 @@ claude/
 │   ├── database.py
 │   ├── utils.py
 │   ├── test.py
+│   ├── conftest.py
+│   ├── test_main.py
 │   └── requirements.txt
 │
 ├── frontend/
@@ -290,6 +300,33 @@ http://localhost:8501
 
 ---
 
+# 4️ Run Tests
+
+The backend ships with an automated `pytest` suite (`conftest.py` + `test_main.py`) covering every endpoint — success paths, 404s, validation errors, search filtering, pagination, and delete flows.
+
+Tests run against an isolated SQLite database (`test_queries.db`) that's created fresh and torn down after every test, so they never touch production data. The Anthropic and SERP API calls are mocked, so the suite runs instantly with **no API keys required and zero external cost**.
+
+```bash
+cd backend
+pip install -r requirements.txt
+pytest -v
+```
+
+### Sample Output:
+
+```txt
+test_main.py::test_read_root PASSED
+test_main.py::test_create_query_success PASSED
+test_main.py::test_get_query_not_found PASSED
+test_main.py::test_list_queries_search_filter PASSED
+test_main.py::test_delete_query_success PASSED
+test_main.py::test_search_query_success PASSED
+...
+14 passed in 0.26s
+```
+
+---
+
 # API Example
 
 ```bash
@@ -302,12 +339,13 @@ curl -X POST http://localhost:8000/queries \
 
 # Challenges & Problem Solving
 
-| Challenge                | Solution                | Lesson                               |
-| ------------------------ | ----------------------- | ------------------------------------ |
-| Claude model deprecation | Tested available models | Validate APIs early                  |
-| Dependency conflicts     | Separate Streamlit venv | Isolation matters                    |
-| SERP API auth errors     | Proper provisioning     | External integrations need debugging |
-| Config issues            | dotenv                  | Environment discipline               |
+| Challenge                 | Solution                                | Lesson                               |
+| -------------------------- | ---------------------------------------- | ------------------------------------- |
+| Claude model deprecation   | Tested available models                  | Validate APIs early                  |
+| Dependency conflicts       | Separate Streamlit venv                  | Isolation matters                    |
+| SERP API auth errors       | Proper provisioning                      | External integrations need debugging |
+| Config issues              | dotenv                                   | Environment discipline               |
+| Testing without burning API cost | Mocked LLM/SERP calls with isolated test DB | Fast feedback shouldn't depend on external services |
 
 ---
 
@@ -320,6 +358,7 @@ curl -X POST http://localhost:8000/queries \
 * Data Modeling
 * Search Systems
 * Frontend Integration
+* Automated Testing
 * Product Thinking
 
 ## Professional Strength:
@@ -328,6 +367,7 @@ curl -X POST http://localhost:8000/queries \
 * Ownership mindset
 * Real debugging
 * Shipping under time constraints
+* Quality-first engineering habits
 
 ---
 
@@ -339,6 +379,7 @@ curl -X POST http://localhost:8000/queries \
 * Export system
 * Analytics dashboard
 * Async pipelines
+* CI pipeline running pytest on every push
 
 ---
 
@@ -361,6 +402,7 @@ Replace keyword-only retrieval with **embedding-powered semantic intelligence**,
 * Full-stack workflow
 * Search + persistence
 * Usable interface
+* Automated tests
 
 ### Avoided:
 
